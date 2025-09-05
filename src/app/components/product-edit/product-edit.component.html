@@ -1,0 +1,74 @@
+<div class="editor" *ngIf="!loading; else loadingTpl">
+  <h1>{{ id ? 'Termék szerkesztése' : 'Új termék' }}</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="form">
+    <div class="col">
+      <label>Név *</label>
+      <input type="text" formControlName="name"
+        [class.invalid]="form.controls.name.invalid && form.controls.name.touched" />
+
+      <label>Leírás *</label>
+      <textarea rows="4" formControlName="description"
+        [class.invalid]="form.controls.description.invalid && form.controls.description.touched"></textarea>
+
+      <label>Ár (Ft) *</label>
+      <input type="number" formControlName="price" min="0" step="1"
+        [class.invalid]="form.controls.price.invalid && form.controls.price.touched" />
+
+      <label>Kategória</label>
+      <select formControlName="categoryId">
+        <option [ngValue]="null">— Nincs megadva —</option>
+        <option *ngFor="let c of categories" [ngValue]="c.id">{{ c.name }}</option>
+      </select>
+
+      <label class="check">
+        <input type="checkbox" formControlName="available" />
+        Elérhető
+      </label>
+    </div>
+
+    <div class="col">
+      <label>Kép</label>
+      <div class="image-box">
+        <img *ngIf="imagePreview; else noimg" [src]="imagePreview" alt="preview">
+        <ng-template #noimg>
+          <div class="placeholder">Nincs kép</div>
+        </ng-template>
+      </div>
+      <input type="file" accept=".jpg,.jpeg,.png,.webp" (change)="onFileSelected($event)" />
+
+      <label>Specifikációk</label>
+
+      <div class="spec-add">
+        <input type="text" formControlName="specKey" placeholder="Kulcs (pl. Súly)" />
+        <input type="text" formControlName="specValue" placeholder="Érték (pl. 30 kg)" />
+        <button type="button" (click)="addSpecFromInputs()">Hozzáadás</button>
+      </div>
+
+      <div class="spec-list">
+        <div class="row header">
+          <div>Kulcs</div>
+          <div>Érték</div>
+          <div></div>
+        </div>
+
+        <div class="row" *ngFor="let r of specsArr.controls; let i = index">
+          <input class="cell input" [formControl]="r.controls.key" />
+          <input class="cell input" [formControl]="r.controls.value" />
+          <button type="button" class="cell danger" (click)="removeSpec(i)">Törlés</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="actions">
+      <button type="submit" [disabled]="saving">
+        {{ saving ? 'Mentés…' : 'Mentés' }}
+      </button>
+    </div>
+  </form>
+</div>
+
+<ng-template #loadingTpl>
+  <div class="loading">Betöltés…</div>
+</ng-template>

@@ -1,0 +1,30 @@
+.contact-page {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 40px 20px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.08);
+
+  h1 {
+    margin-bottom: 20px;
+    font-size: 2rem;
+  }
+
+  .contact-info {
+    margin: 20px 0;
+    font-size: 1.1rem;
+    line-height: 1.6;
+
+    p {
+      margin: 8px 0;
+    }
+  }
+
+  .contact-extra {
+    margin-top: 20px;
+    font-style: italic;
+    color: #666;
+  }
+}

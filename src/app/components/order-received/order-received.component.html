@@ -1,0 +1,38 @@
+<div class="received" *ngIf="order">
+  <h1>Köszönjük a megrendelését!</h1>
+  <p *ngIf="order.username">Megrendelő: <strong>{{ order.username }}</strong></p>
+  <p>Dátum: {{ order.createdAt | date:'yyyy.MM.dd HH:mm' }}</p>
+
+  <h2>Tételek</h2>
+  <div class="items">
+    <div class="row head">
+      <div class="c1">Termék</div>
+      <div class="c2">Mennyiség</div>
+      <div class="c3">Egységár</div>
+      <div class="c4">Összeg</div>
+    </div>
+
+    <div class="row" *ngFor="let it of order.items">
+      <div class="c1 prod">
+        <img [src]="it.product.imageUrl || 'assets/no-image.png'" alt="">
+        <div class="pinfo">
+          <div class="name">{{ it.product.name }}</div>
+        </div>
+      </div>
+      <div class="c2">{{ it.quantity }}</div>
+      <div class="c3">{{ it.unitPriceAtPurchase | number:'1.0-0' }} Ft</div>
+      <div class="c4">{{ (it.unitPriceAtPurchase * it.quantity) | number:'1.0-0' }} Ft</div>
+    </div>
+  </div>
+
+  <div class="total">
+    Végösszeg: <strong>{{ order.totalGross | number:'1.0-0' }} Ft</strong>
+  </div>
+
+  <h2>Szállítási adatok</h2>
+  <div class="ship">
+    {{ order.shippingData.postalCode }} {{ order.shippingData.city }},
+    {{ order.shippingData.street }} {{ order.shippingData.houseNumber }}
+    <span *ngIf="order.shippingData.additionalInfo">— {{ order.shippingData.additionalInfo }}</span>
+  </div>
+</div>

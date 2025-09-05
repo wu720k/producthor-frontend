@@ -1,0 +1,52 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <h1>Regisztráció</h1>
+
+  <label>Felhasználónév:</label>
+  <input
+    type="text"
+    formControlName="username"
+    [class.invalid]="usernameCtrl.invalid && usernameCtrl.touched"
+    required
+    autocomplete="username"
+  />
+  <div class="field-error" *ngIf="usernameCtrl.errors && usernameCtrl.touched">
+    Kérlek adj meg érvényes felhasználónevet (min. 3 karakter).
+  </div>
+
+  <label>Jelszó:</label>
+  <input
+    type="password"
+    formControlName="password"
+    [class.invalid]="passwordCtrl.invalid && passwordCtrl.touched"
+    required
+    autocomplete="new-password"
+  />
+  <div class="field-error" *ngIf="passwordCtrl.errors && passwordCtrl.touched">
+    A jelszó legalább 6 karakter legyen.
+  </div>
+
+  <label>Jelszó megerősítése:</label>
+  <input
+    type="password"
+    formControlName="confirmPassword"
+    [class.invalid]="(confirmPasswordCtrl.invalid && confirmPasswordCtrl.touched) || passwordMismatch"
+    required
+    autocomplete="new-password"
+  />
+  <div class="field-error" *ngIf="confirmPasswordCtrl.errors && confirmPasswordCtrl.touched">
+    A megerősítés is legyen legalább 6 karakter.
+  </div>
+  <div class="field-error" *ngIf="passwordMismatch">
+    A jelszavak nem egyeznek.
+  </div>
+
+  <button type="submit" [disabled]="loading">
+    {{ loading ? 'Regisztráció...' : 'Regisztráció' }}
+  </button>
+
+  <div class="server-error" *ngIf="serverError">{{ serverError }}</div>
+
+  <div class="form-footer">
+    <p>Rendelkezel már fiókkal? <a routerLink="/login">Bejelentkezés</a></p>
+  </div>
+</form>

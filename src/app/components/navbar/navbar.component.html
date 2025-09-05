@@ -1,0 +1,34 @@
+<nav class="navbar">
+
+  <div class="nav-left">
+    <a routerLink="/">Kezdőlap</a>
+    <a routerLink="/store">Áruház</a>
+    <a routerLink="/contact">Kapcsolat</a>
+  </div>
+
+  <div class="spacer"></div>
+
+
+  <div class="nav-right">
+
+    <a *ngIf="!token.isLoggedIn()" routerLink="/login">Bejelentkezés</a>
+
+
+    <ng-container *ngIf="token.isLoggedIn()">
+      <a routerLink="/profile">Profil</a>
+      <a *ngIf="token.isAdmin()" routerLink="/admin">Admin</a>
+      <a (click)="logout()">Kijelentkezés</a>
+    </ng-container>
+
+    <a class="cart" routerLink="/cart" aria-label="Kosár" title="Kosár">
+      <svg viewBox="0 0 24 24" class="cart-icon" focusable="false" aria-hidden="true">
+        <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 
+             0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.16 14h9.45c.75 
+             0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 21.05 5H6.21L5.27 3H2v2h2l3.6 
+             7.59-1.35 2.44C5.52 16.37 6.48 18 8 18h12v-2H8l1.16-2z" />
+      </svg>
+      <span class="badge" *ngIf="(cartQty$ | async)! > 0">{{ cartQty$ | async }}</span>
+    </a>
+
+  </div>
+</nav>

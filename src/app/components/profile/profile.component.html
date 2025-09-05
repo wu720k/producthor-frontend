@@ -1,0 +1,95 @@
+<div class="profile" *ngIf="!loading; else loadingTpl">
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <h1>Profil</h1>
+
+    <label>Teljes név</label>
+    <input type="text" formControlName="name" [class.invalid]="nameCtrl.invalid && nameCtrl.touched"
+      placeholder="Teljes név" />
+    <div class="field-error" *ngIf="nameCtrl.errors && nameCtrl.touched">
+      Adj meg legalább 2 karaktert.
+    </div>
+
+    <div class="checkbox-line">
+      <label for="includeShipping">Megadom a szállítási adataimat</label>
+      <input type="checkbox" formControlName="includeShipping" id="includeShipping" />
+    </div>
+
+
+    <h2>Szállítási adatok</h2>
+    <div formGroupName="shippingData" class="grid" [class.disabled]="!includeShippingCtrl.value">
+      <div class="col">
+        <label>Irányítószám</label>
+        <input type="text" formControlName="postalCode"
+          [class.invalid]="ship.postalCode.invalid && includeShippingCtrl.value && ship.postalCode.touched" />
+      </div>
+
+      <div class="col">
+        <label>Város</label>
+        <input type="text" formControlName="city"
+          [class.invalid]="ship.city.invalid && includeShippingCtrl.value && ship.city.touched" />
+      </div>
+
+      <div class="col">
+        <label>Utca</label>
+        <input type="text" formControlName="street"
+          [class.invalid]="ship.street.invalid && includeShippingCtrl.value && ship.street.touched" />
+      </div>
+
+      <div class="col">
+        <label>Házszám</label>
+        <input type="text" formControlName="houseNumber"
+          [class.invalid]="ship.houseNumber.invalid && includeShippingCtrl.value && ship.houseNumber.touched" />
+      </div>
+
+      <div class="col full">
+        <label>Egyéb</label>
+        <input type="text" formControlName="additionalInfo" />
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="saving">
+      {{ saving ? 'Mentés...' : 'Mentés' }}
+    </button>
+  </form>
+
+  <section *ngIf="orders.length > 0" class="history">
+    <h2>Rendelési előzmények</h2>
+
+    <div class="history-panel">
+      <div class="order-card" *ngFor="let o of orders">
+        <div class="order-head">
+          <div class="date">
+            {{ o.createdAt | date:'yyyy.MM.dd HH:mm' }}
+          </div>
+          <div class="total">
+            Összesen: {{ o.totalGross | number:'1.0-0' }} Ft
+          </div>
+        </div>
+
+        <ul class="items">
+          <li *ngFor="let it of o.items">
+            <div class="p-name">{{ it.product.name }}</div>
+            <div class="p-line">
+              {{ it.quantity }} ×
+              {{ it.unitPriceAtPurchase | number:'1.0-0' }} Ft
+              = <strong>{{ lineTotal(it.quantity, it.unitPriceAtPurchase) | number:'1.0-0' }} Ft</strong>
+            </div>
+          </li>
+        </ul>
+
+        <div class="ship">
+          Szállítás: {{ o.shippingData.postalCode }} {{ o.shippingData.city }},
+          {{ o.shippingData.street }} {{ o.shippingData.houseNumber }}
+        </div>
+
+        <div class="actions">
+          <button type="button" (click)="reorder(o)">Újrarendelés</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<ng-template #loadingTpl>
+  <div class="loading">Betöltés…</div>
+</ng-template>

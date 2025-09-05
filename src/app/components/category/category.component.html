@@ -1,0 +1,39 @@
+<div class="category" *ngIf="!loading; else loadingTpl">
+  <h1>Kategóriák</h1>
+
+  <form [formGroup]="form" (ngSubmit)="create()" class="create-form">
+    <label>Név</label>
+    <input
+      type="text"
+      formControlName="name"
+      [class.invalid]="nameCtrl.invalid && nameCtrl.touched"
+      required
+      placeholder="Kategória neve" />
+    <div class="field-error" *ngIf="nameCtrl.errors && nameCtrl.touched">
+      A név megadása kötelező.
+    </div>
+
+    <label>Leírás</label>
+    <input
+      type="text"
+      formControlName="description"
+      placeholder="Rövid leírás (opcionális)" />
+
+    <button type="submit">Létrehozás</button>
+  </form>
+
+  <ul class="list" *ngIf="categories.length > 0; else emptyTpl">
+    <li *ngFor="let c of categories; trackBy: trackById">
+      <span class="name">{{ c.name }}</span>
+      <button type="button" class="danger" (click)="delete(c.id)">Törlés</button>
+    </li>
+  </ul>
+</div>
+
+<ng-template #loadingTpl>
+  <div class="loading">Betöltés…</div>
+</ng-template>
+
+<ng-template #emptyTpl>
+  <div class="empty">Nincs még kategória.</div>
+</ng-template>

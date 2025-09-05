@@ -1,0 +1,43 @@
+<div class="product-page" *ngIf="!loading && product; else loadingTpl">
+  <div class="container">
+    <div class="media">
+      <img [src]="product!.imageUrl || 'assets/no-image.png'" [alt]="product!.name" />
+    </div>
+
+    <div class="details">
+      <h1 class="title">{{ product!.name }}</h1>
+
+      <div class="meta">
+        <span class="cat">Kategória: {{ categoryName }}</span>
+        <span class="avail" [class.off]="!isAvailable">{{ isAvailable ? 'Elérhető' : 'Nem elérhető' }}</span>
+      </div>
+
+      <div class="price">{{ product!.price | number:'1.0-0' }} Ft</div>
+
+      <p class="desc">{{ product!.description }}</p>
+
+      <h3>Specifikációk</h3>
+      <div class="spec-list" *ngIf="specs.length > 0">
+        <div class="row header">
+          <div>Kulcs</div>
+          <div>Érték</div>
+        </div>
+
+        <div class="row" *ngFor="let s of specs">
+          <div class="cell">{{ s.key }}</div>
+          <div class="cell">{{ s.value }}</div>
+        </div>
+      </div>
+      <div class="empty-spec" *ngIf="specs.length === 0">Nincs megadva specifikáció.</div>
+
+      <div class="cta">
+        <input type="number" min="1" [(ngModel)]="qty" />
+        <button type="button" (click)="addToCart()" [disabled]="!isAvailable">Kosárba</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #loadingTpl>
+  <div class="loading">Betöltés…</div>
+</ng-template>

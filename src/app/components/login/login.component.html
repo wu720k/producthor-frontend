@@ -1,0 +1,37 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <h1>Bejelentkezés</h1>
+
+  <label>Felhasználónév:</label>
+  <input
+    type="text"
+    formControlName="username"
+    [class.invalid]="usernameCtrl.invalid && usernameCtrl.touched"
+    required
+    autocomplete="username"
+  />
+  <div class="field-error" *ngIf="usernameCtrl.errors && usernameCtrl.touched">
+    Kérlek adj meg érvényes felhasználónevet (min. 3 karakter).
+  </div>
+
+  <label>Jelszó:</label>
+  <input
+    type="password"
+    formControlName="password"
+    [class.invalid]="passwordCtrl.invalid && passwordCtrl.touched"
+    required
+    autocomplete="current-password"
+  />
+  <div class="field-error" *ngIf="passwordCtrl.errors && passwordCtrl.touched">
+    Kérlek adj meg érvényes jelszót (min. 3 karakter).
+  </div>
+
+  <button type="submit" [disabled]="loading">
+    {{ loading ? 'Bejelentkezés...' : 'Bejelentkezés' }}
+  </button>
+
+  <div class="server-error" *ngIf="serverError">{{ serverError }}</div>
+
+  <div class="form-footer">
+    <p>Még nincs fiókod? <a routerLink="/register">Regisztráció</a></p>
+  </div>
+</form>

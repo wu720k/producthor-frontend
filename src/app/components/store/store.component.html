@@ -1,0 +1,63 @@
+<div class="store" *ngIf="!loading; else loadingTpl">
+    <h1>Termékek</h1>
+
+    <div class="filters">
+        <div class="f-left">
+            <input type="text" placeholder="Keresés név szerint…" [(ngModel)]="nameFilter" (ngModelChange)="page = 1" />
+        </div>
+
+        <div class="f-mid">
+            <label>Kategória:</label>
+            <select [(ngModel)]="selectedCategory" (ngModelChange)="page = 1">
+                <option value="none">-- Nincs megadva --</option>
+                <option *ngFor="let c of categories" [ngValue]="c.id">{{ c.name }}</option>
+            </select>
+        </div>
+
+        <div class="f-right">
+            <label class="chk">
+                <input type="checkbox" [(ngModel)]="onlyAvailable" (change)="page = 1" />
+                <span>Raktáron</span>
+            </label>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="card" *ngFor="let p of pageItems; trackBy: trackById">
+            <div class="img-wrap">
+                <img [src]="p.imageUrl || 'assets/no-image.png'" alt="product image" />
+            </div>
+
+            <div class="info">
+                <h3 class="name" [title]="p.name">{{ p.name }}</h3>
+                <div class="meta">
+                    <span class="cat">Kategória: {{ catName(p.categoryId) }}</span>
+                    <span class="avail" [class.off]="p.available === false">
+                        {{ p.available === false ? 'Nem elérhető' : 'Elérhető' }}
+                    </span>
+                </div>
+                <p class="desc" [title]="p.description">{{ p.description }}</p>
+                <div class="price">{{ p.price | number:'1.0-0' }} Ft</div>
+            </div>
+
+            <div class="actions">
+                <button type="button" class="secondary" (click)="viewProduct(p)">Megtekintés</button>
+                <button type="button" [disabled]="p.available === false" (click)="addToCart(p)">Kosárba</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="paginator" *ngIf="totalPages > 1">
+        <button type="button" (click)="prev()" [disabled]="page === 1">«</button>
+        <ng-container *ngFor="let i of [].constructor(totalPages); let idx = index">
+            <button type="button" [class.active]="page === (idx + 1)" (click)="goTo(idx + 1)">
+                {{ idx + 1 }}
+            </button>
+        </ng-container>
+        <button type="button" (click)="next()" [disabled]="page === totalPages">»</button>
+    </div>
+</div>
+
+<ng-template #loadingTpl>
+    <div class="loading">Betöltés…</div>
+</ng-template>

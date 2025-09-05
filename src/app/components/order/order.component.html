@@ -1,0 +1,83 @@
+<div class="order" *ngIf="!loading; else loadingTpl">
+    <h1>Rendelés összesítő</h1>
+
+    <div class="summary" *ngIf="rows.length > 0; else emptyCartTpl">
+        <div class="row head">
+            <div class="c1">Termék</div>
+            <div class="c2">Mennyiség</div>
+            <div class="c3">Egységár</div>
+            <div class="c4">Összeg</div>
+        </div>
+
+        <div class="row" *ngFor="let r of rows">
+            <div class="c1 prod">
+                <img [src]="r.product.imageUrl || 'assets/no-image.png'" alt="">
+                <div class="pinfo">
+                    <div class="name">{{ r.product.name }}</div>
+                    <div class="cat">Kategória: {{ catName(r.product.categoryId) }}</div>
+                </div>
+            </div>
+
+            <div class="c2">{{ r.quantity }}</div>
+            <div class="c3">{{ r.product.price | number:'1.0-0' }} Ft</div>
+            <div class="c4">{{ r.lineTotal | number:'1.0-0' }} Ft</div>
+        </div>
+
+        <div class="total">
+            Végösszeg: <strong>{{ total | number:'1.0-0' }} Ft</strong>
+        </div>
+
+        <label class="myship" *ngIf="meShippingId">
+            <input type="checkbox" [formControl]="includeMyCtrl" />
+            <span>A saját szállítási címemet használom</span>
+        </label>
+
+        <h2>Szállítási adatok</h2>
+        <form [formGroup]="form">
+            <div formGroupName="shippingData" class="grid" [class.disabled]="includeMyCtrl.value">
+                <div class="col">
+                    <label>Irányítószám</label>
+                    <input type="text" formControlName="postalCode"
+                        [class.invalid]="ship.postalCode.invalid && !includeMyCtrl.value && ship.postalCode.touched" />
+                </div>
+
+                <div class="col">
+                    <label>Város</label>
+                    <input type="text" formControlName="city"
+                        [class.invalid]="ship.city.invalid && !includeMyCtrl.value && ship.city.touched" />
+                </div>
+
+                <div class="col">
+                    <label>Utca</label>
+                    <input type="text" formControlName="street"
+                        [class.invalid]="ship.street.invalid && !includeMyCtrl.value && ship.street.touched" />
+                </div>
+
+                <div class="col">
+                    <label>Házszám</label>
+                    <input type="text" formControlName="houseNumber"
+                        [class.invalid]="ship.houseNumber.invalid && !includeMyCtrl.value && ship.houseNumber.touched" />
+                </div>
+
+                <div class="col full">
+                    <label>Egyéb</label>
+                    <input type="text" formControlName="additionalInfo" />
+                </div>
+            </div>
+        </form>
+
+        <div class="actions">
+            <button type="button" (click)="placeOrder()" [disabled]="placing">
+                {{ placing ? 'Rendelés folyamatban…' : 'Rendelés leadása' }}
+            </button>
+        </div>
+    </div>
+</div>
+
+<ng-template #emptyCartTpl>
+    <div class="empty">A kosarad üres.</div>
+</ng-template>
+
+<ng-template #loadingTpl>
+    <div class="loading">Betöltés…</div>
+</ng-template>

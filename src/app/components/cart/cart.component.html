@@ -1,0 +1,46 @@
+<div class="cart-wrap" *ngIf="!loading; else loadingTpl">
+  <h1>Kosár</h1>
+
+  <div *ngIf="isEmpty" class="empty">A kosarad üres.</div>
+
+  <div *ngIf="!isEmpty" class="list">
+    <div class="card" *ngFor="let it of items; trackBy: trackByProductId">
+      <div class="img">
+        <img [src]="it.product.imageUrl || 'assets/no-image.png'" alt="termékkép" />
+      </div>
+
+      <div class="info">
+        <h3 class="name">{{ it.product.name }}</h3>
+        <div class="price">{{ it.product.price | number:'1.0-0' }} Ft</div>
+      </div>
+
+      <div class="qty">
+        <label>Mennyiség</label>
+        <input type="number" min="1" [(ngModel)]="it.quantity" (change)="changeQty(it)" />
+      </div>
+
+      <div class="sum">
+        <div class="line">Összesen</div>
+        <div class="lineTotal">{{ it.lineTotal | number:'1.0-0' }} Ft</div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="danger" (click)="remove(it)">Törlés</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="total">
+        Végösszeg: <strong>{{ grandTotal | number:'1.0-0' }} Ft</strong>
+      </div>
+      <div class="buttons">
+        <button type="button" class="secondary" (click)="continueShopping()">Vásárlás folytatása</button>
+        <button type="button" (click)="goOrder()">Rendelés</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #loadingTpl>
+  <div class="loading">Betöltés…</div>
+</ng-template>
